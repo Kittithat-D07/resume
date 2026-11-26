@@ -1,0 +1,98 @@
+import githubData from "./github.json";
+import { manualProjects, type ManualProject } from "./projects.manual";
+
+export type GitHubRepo = {
+  name: string;
+  fullName: string;
+  owner: string;
+  url: string;
+  description: string | null;
+  homepage: string | null;
+  language: string | null;
+  languages: { name: string; percent: number }[];
+  stars: number;
+  forks: number;
+  isFork: boolean;
+  isTemplate: boolean;
+  topics: string[];
+  sizeKb: number;
+  commits: number | null;
+  createdAt: string;
+  updatedAt: string;
+  pushedAt: string | null;
+  hasPages: boolean;
+  license: string | null;
+  openIssues: number;
+};
+
+type GithubPayload = {
+  syncedAt: string;
+  users: Record<string, GitHubRepo[]>;
+};
+
+const payload = githubData as GithubPayload;
+
+export const allRepos: GitHubRepo[] = Object.values(payload.users ?? {}).flat();
+
+export const syncedAt = payload.syncedAt ?? null;
+
+export const repoByFullName = new Map(allRepos.map((r) => [r.fullName, r]));
+
+/** โปรเจกต์ทั้งหมด = ข้อมูลที่เขียนเอง + ข้อมูลอัตโนมัติจาก GitHub */
+export type Project = Omit<ManualProject, "repo"> & {
+  /** ชื่อ repo เต็ม เช่น "Kittithat-D07/Order" */
+  repoFullName: string;
+  /** ข้อมูล repo ที่ดึงมาจาก GitHub API (null ถ้าดึงไม่ได้) */
+  repo: GitHubRepo | null;
+  /** มี live demo แล้วหรือยัง */
+  isLive: boolean;
+  commits: number | null;
+  stars: number;
+  languages: { name: string; percent: number }[];
+  updatedAt: string | null;
+};
+
+export const projects: Project[] = manualProjects.map((manual) => {
+  const repo = repoByFullName.get(manual.repo) ?? null;
+  return {
+    ...manual,
+    repoFullName: manual.repo,
+    repo,
+    isLive: Boolean(repo?.homepage),
+    commits: repo?.commits ?? null,
+    stars: repo?.stars ?? 0,
+    languages: repo?.languages ?? [],
+    updatedAt: repo?.pushedAt ?? null,
+  };
+});
+
+export const featuredProjects = projects.filter((p) => p.featured);
+
+export const gridProjects = projects.filter((p) => !p.featured && p.showcase === "grid");
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** รวมจำนวน commit ทั้งหมด (ไม่นับ fork เพราะเป็นโค้ดของคนอื่น) */
+export const totalCommits = allRepos
+  .filter((r) => !r.isFork)
+  .reduce((sum, r) => sum + (r.commits ?? 0), 0);
+
+/** จำนวนโปรเจกต์ที่ deploy แล้ว */
+export const liveProjectCount = projects.filter((p) => p.isLive).length;
+
+/** ภาษาที่ใช้บ่อยที่สุดจากทุก repo (ไม่นับ fork) */
+export const topLanguages = (() => {
+  const totals = new Map<string, number>();
+  for (const repo of allRepos) {
+    if (repo.isFork) continue;
+    for (const lang of repo.languages) {
+      totals.set(lang.name, (totals.get(lang.name) ?? 0) + lang.percent);
+    }
+  }
+  return [...totals.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 8)
+    .map(([name, score]) => ({ name, score: Math.round(score) }));
+})();

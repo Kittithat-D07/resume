@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+# ทางเลือกสำรอง — ถ้า deploy บน Cloudflare Pages หรือ Vercel ไม่ต้องการใช้ workflow นี้
+# เปิดใช้งานด้วยการ rename ไฟล์เป็น deploy-gh-pages.yml แล้ว push ขึ้น main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # GitHub Pages เสิร์ฟไฟล์จาก path /<ชื่อ-repo>/ — ต้องตั้ง BASE_PATH ให้ตรง
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: ${{ vars.BASE_PATH }}
+
+      - name: Check links
+        run: npm run check:links
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/client
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

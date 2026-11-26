@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kittithat Desuwarn — Software Engineer</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 15mm;
+      }
+
+      @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Kanit:wght@600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif;
+        font-size: 10.2pt;
+        line-height: 1.5;
+        color: #1c1917;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      header {
+        border-bottom: 2px solid #1c1917;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .photo {
+        width: 78px;
+        height: 78px;
+        object-fit: cover;
+        object-position: center center;
+        border-radius: 10px;
+        border: 1px solid #d6d3d1;
+        flex-shrink: 0;
+      }
+
+      .header-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      h1 {
+        font-family: "Kanit", sans-serif;
+        font-size: 20pt;
+        letter-spacing: -0.01em;
+        font-weight: 700;
+      }
+
+      .role {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9.5pt;
+        color: #4f46e5;
+        margin-top: 2px;
+      }
+
+      .contact {
+        margin-top: 7px;
+        font-size: 8.8pt;
+        color: #57534e;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+
+      h2 {
+        font-family: "Kanit", sans-serif;
+        font-size: 10.5pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #1c1917;
+        border-bottom: 1px solid #d6d3d1;
+        padding-bottom: 3px;
+        margin: 14px 0 8px;
+      }
+
+      p {
+        margin-bottom: 6px;
+      }
+
+      .entry {
+        margin-bottom: 10px;
+        break-inside: avoid;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+
+      .entry-title {
+        font-weight: 600;
+        font-size: 10.6pt;
+      }
+
+      .entry-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8.5pt;
+        color: #78716c;
+        white-space: nowrap;
+      }
+
+      .sub {
+        font-size: 9.6pt;
+        color: #57534e;
+        margin-bottom: 3px;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 3px;
+      }
+
+      li {
+        position: relative;
+        padding-left: 12px;
+        margin-bottom: 2.5px;
+        font-size: 9.9pt;
+      }
+
+      li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 5.5pt;
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: #4f46e5;
+      }
+
+      .tech {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8.4pt;
+        color: #57534e;
+        margin-top: 2px;
+      }
+
+      .skills-row {
+        margin-bottom: 5px;
+        font-size: 9.8pt;
+      }
+
+      .skills-row b {
+        font-weight: 600;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+      }
+
+      .summary {
+        font-size: 10pt;
+        color: #44403c;
+        margin-bottom: 4px;
+      }
+
+      footer {
+        margin-top: 16px;
+        padding-top: 8px;
+        border-top: 1px solid #e7e5e4;
+        font-size: 8pt;
+        color: #a8a29e;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="photo" src="portrait.jpg" alt="" />
+      <div class="header-text">
+        <h1>Kittithat Khunklangsaeng</h1>
+        <div class="role">Software Engineer (Entry Level) · วิศวกรซอฟต์แวร์ (เพิ่งเริ่มต้น)</div>
+        <div class="contact">
+          <span>kittithat.kks@gmail.com</span>
+          <span>065-737-9283</span>
+          <span>github.com/Kittithat-D07</span>
+          <span>linkedin.com/in/kittithat-d07</span>
+          <span>Bangkok, Thailand</span>
+        </div>
+      </div>
+    </header>
+
+    <h2>Summary</h2>
+    <p class="summary">
+      Computer Engineering graduate (RMUTP, GPA 3.52) who builds full-stack web applications end to
+      end — database schema, API, UI, CI/CD, and deployment. Two flagship projects are live and
+      public, with English READMEs and real commit history. Looking for a team that gives direct
+      feedback and lets me work on real code.
+    </p>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">B.Eng. Computer Engineering</span>
+        <span class="entry-meta">2024 – 2027 · GPA 3.52</span>
+      </div>
+      <div class="sub">
+        Royal Military Institute of Technology, Phra Nakhon (RMUTP) — Bangkok, Thailand
+      </div>
+      <div class="sub">
+        Coursework: databases, software architecture, computer networks, AI, general computer science
+      </div>
+    </div>
+
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Restaurant QR Order System</span>
+        <span class="entry-meta">2026 · Live</span>
+      </div>
+      <div class="sub">
+        Full-stack scan-to-order web app: live menu by category, cart, and QR payment checkout.
+        Three-tier permissions (admin / staff / customer) enforced with Supabase Row Level Security.
+      </div>
+      <ul>
+        <li>
+          Real-time inventory with an audit trail on every change, using transactions to keep carts
+          consistent.
+        </li>
+        <li>
+          Automated CI/CD: Supabase integration for migrations and Vercel deploys with a preview URL
+          on every pull request.
+        </li>
+      </ul>
+      <div class="tech">Next.js 14 · React 18 · TypeScript · Tailwind CSS 3 · shadcn/ui · Supabase · PostgreSQL</div>
+      <div class="tech">restaurant-qr-order-sigma.vercel.app · github.com/Kittithat-D07/Order</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">MyStore — E-commerce Platform</span>
+        <span class="entry-meta">2026</span>
+      </div>
+      <div class="sub">
+        Full-stack storefront with complete schema (User, Product, Order, OrderItem), seed script, and
+        Docker Compose setup that runs after a clone.
+      </div>
+      <ul>
+        <li>
+          Clear route / lib / components / types split; Zod validates input at every layer and
+          bcryptjs hashes passwords.
+        </li>
+        <li>
+          Auth flow, cart additions, and order creation covered by Vitest tests.
+        </li>
+      </ul>
+      <div class="tech">Next.js 15 · TypeScript · Prisma · PostgreSQL · Docker · Zod · bcryptjs · Vitest</div>
+      <div class="tech">github.com/Kittithat-D07/mystore</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Secure Auth — Authentication System</span>
+        <span class="entry-meta">2026</span>
+      </div>
+      <div class="sub">
+        Salted hashing with constant-time comparison to blunt timing attacks, password strength
+        checks, expiring session tokens, and rate limiting against brute-force attempts.
+      </div>
+      <div class="tech">JavaScript · Node.js · Express</div>
+      <div class="tech">github.com/Kittithat-D07/secure-auth</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">ECU HUD — Automotive Data Display</span>
+        <span class="entry-meta">2026</span>
+      </div>
+      <div class="sub">
+        Framework-free canvas rendering of vehicle telemetry, readable at a glance, running from
+        GitHub Pages.
+      </div>
+      <div class="tech">HTML · CSS · JavaScript · Canvas</div>
+      <div class="tech">github.com/Kittithat-D07/ecu-hud</div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Fly — Travel Landing Page</span>
+        <span class="entry-meta">2025</span>
+      </div>
+      <div class="sub">
+        Pure semantic HTML with strict typographic hierarchy and the lightest possible payload.
+      </div>
+      <div class="tech">JavaScript · HTML · CSS</div>
+      <div class="tech">github.com/Kittithat-D07/Fly</div>
+    </div>
+
+    <h2>Skills</h2>
+    <div class="two-col">
+      <div>
+        <div class="skills-row"><b>Frontend</b> React, Next.js, TypeScript, Tailwind CSS, JavaScript, HTML/CSS, shadcn/ui</div>
+        <div class="skills-row"><b>Backend &amp; DB</b> PostgreSQL, Supabase, Prisma ORM, REST API Design, SQL Query Optimization, Auth / RBAC</div>
+      </div>
+      <div>
+        <div class="skills-row"><b>DevOps</b> Git &amp; GitHub, Vercel, Docker, CI/CD (GitHub Actions), Vite, Linux / Shell</div>
+        <div class="skills-row"><b>Tools</b> Cursor / VS Code, GitHub Copilot, Figma, Postman / Insomnia</div>
+      </div>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <span class="entry-title">Trainee / Independent Developer — Self-directed projects</span>
+        <span class="entry-meta">2025 – Present</span>
+      </div>
+      <ul>
+        <li>
+          Built a full-stack Restaurant QR Order System with Next.js, TypeScript and Supabase
+          (PostgreSQL): shop menus, cart, and QR payment checkout, styled with Tailwind CSS 3 and
+          shadcn/ui.
+        </li>
+        <li>
+          Designed the database schema and REST APIs, including role-based access control and seed
+          data for testing.
+        </li>
+        <li>
+          Set up CI/CD with Supabase integration for migrations and automatic Vercel deploys with
+          per-PR previews.
+        </li>
+      </ul>
+    </div>
+
+    <h2>How I work</h2>
+    <ol style="list-style: decimal; padding-left: 18px; font-size: 9.9pt; margin-bottom: 4px">
+      <li>Read the whole ticket and the existing code before changing anything.</li>
+      <li>Break work into small steps and commit something runnable each time.</li>
+      <li>Test the logic I think is most likely to break first.</li>
+      <li>Write a README so the next person can run it in five minutes.</li>
+    </ol>
+
+    <footer>
+      kittithat.dev · Generated from the portfolio site's data layer — edit app/data/profile.ts and
+      app/data/projects.manual.ts to keep both in sync.
+    </footer>
+  </body>
+</html>

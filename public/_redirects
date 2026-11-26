@@ -1,0 +1,2 @@
+# SPA fallback — every unknown path serves the app shell (client router handles 404)
+/*    /index.html   200
