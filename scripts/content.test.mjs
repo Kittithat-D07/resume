@@ -68,3 +68,23 @@ test("manual projects include the ai-agent-team case study with localized copy",
     }
   }
 });
+
+test("ai-agent-team copy avoids unverifiable claims and hard-coded model versions", async () => {
+  const { manualProjects } = await import("../app/data/projects.manual.ts");
+  const project = manualProjects.find((p) => p.slug === "ai-agent-team");
+  assert.ok(project, "expected a manualProjects entry with slug ai-agent-team");
+  const text = JSON.stringify(project);
+  const forbidden = [
+    /\b\d+\s?%/,
+    /\btokens?\b/i,
+    /API calls/i,
+    /API key/i,
+    /\b(glm|gpt|gemini|deepseek|qwen)[-\w.]*\d/i,
+  ];
+  for (const pattern of forbidden) {
+    assert.ok(
+      !pattern.test(text),
+      `case study must not state "${pattern}" — claims must be verifiable or omitted`,
+    );
+  }
+});
