@@ -38,10 +38,3 @@ jobs:
 
       - name: Fail if production is serving a different build
         run: node scripts/check-deploy-freshness.mjs
-
-      - name: Report a stale deploy instead of looking green
-        if: failure()
-        run: |
-          echo "::error::Production ($LIVE_URL) is not serving this commit."
-          echo "Deploy manually with: vercel deploy --prod"
-          exit 1
