@@ -1,7 +1,47 @@
 {
-  "syncedAt": "2026-11-26T15:11:26.135Z",
+  "syncedAt": "2026-12-15T17:30:28.155Z",
   "users": {
     "Kittithat-D07": [
+      {
+        "name": "resume",
+        "fullName": "Kittithat-D07/resume",
+        "owner": "Kittithat-D07",
+        "url": "https://github.com/Kittithat-D07/resume",
+        "description": null,
+        "homepage": null,
+        "language": "TypeScript",
+        "languages": [
+          {
+            "name": "TypeScript",
+            "percent": 74.2
+          },
+          {
+            "name": "JavaScript",
+            "percent": 14.2
+          },
+          {
+            "name": "HTML",
+            "percent": 8.6
+          },
+          {
+            "name": "CSS",
+            "percent": 3
+          }
+        ],
+        "stars": 0,
+        "forks": 0,
+        "isFork": false,
+        "isTemplate": false,
+        "topics": [],
+        "sizeKb": 4336,
+        "commits": 13,
+        "createdAt": "2026-11-26T16:42:55Z",
+        "updatedAt": "2026-11-26T16:43:44Z",
+        "pushedAt": "2026-12-15T17:04:31Z",
+        "hasPages": false,
+        "license": null,
+        "openIssues": 0
+      },
       {
         "name": "Order",
         "fullName": "Kittithat-D07/Order",
