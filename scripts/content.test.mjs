@@ -42,3 +42,12 @@ test("SEO metadata uses the deployed origin and absolute image URLs", () => {
   assert.match(home, /og:image", content: `\$\{SITE_URL\}/);
   assert.match(home, /rel: "canonical"/);
 });
+
+test("syncDocumentLang updates html lang attribute", async () => {
+  const { syncDocumentLang } = await import("../app/context/locale-lang.ts");
+  const doc = { documentElement: { lang: "th" } };
+  syncDocumentLang(doc, "en");
+  assert.equal(doc.documentElement.lang, "en");
+  syncDocumentLang(doc, "th");
+  assert.equal(doc.documentElement.lang, "th");
+});
