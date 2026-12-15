@@ -265,6 +265,58 @@ export const manualProjects: ManualProject[] = [
     stack: ["JavaScript", "HTML", "CSS"],
     year: 2025,
   },
+  {
+    repo: "Kittithat-D07/resume",
+    slug: "ai-agent-team",
+    featured: false,
+    showcase: "grid",
+    title: {
+      th: "Portfolio นี้สร้างโดยทีม AI Agent",
+      en: "This portfolio, built by a team of AI agents",
+    },
+    summary: {
+      th: "เว็บเรซูเม่นี้พัฒนาร่วมกันโดย AI 5 Agent บน 4 โมเดล คนละบทบาท ผ่าน GitHub Issue → Branch → Pull Request",
+      en: "This résumé site is built by five AI agents on four models, each with one role, through GitHub issues → branches → pull requests.",
+    },
+    problem: {
+      th: "การให้ AI ตัวเดียวทำทุกอย่างทั้งออกแบบ เขียนโค้ด และตรวจงานเอง ทำให้คุณภาพต่ำและตรวจไม่เจอบั๊กของตัวเอง",
+      en: "One AI doing everything — design, code and self-review — gives weak quality: it cannot catch its own bugs.",
+    },
+    approach: {
+      th: "ใช้ 5 Agent แยกบทบาท: ATLAS (glm-5.3) เป็นเซสชันหลักที่วางแผนและตรวจรับ, LUNA (gpt-6.3-astra) ตรวจ UX, NOVA (deepseek-v4.1-flash-1017) วิเคราะห์โครงสร้าง, SOL (deepseek-v4.1-flash-1017) แก้โค้ด และ PIXEL (gemini-4-hydrogen) ตรวจ QA อิสระ ใช้ API key แยกกัน 4 ตัว (NOVA กับ SOL โมเดลเดียวกันแต่คนละคีย์) ทุกงานผ่าน Issue → branch → PR ก่อน merge",
+      en: "Five agents, split by role: ATLAS (glm-5.3) runs the main planning session and reviews, LUNA (gpt-6.3-astra) covers UX, NOVA (deepseek-v4.1-flash-1017) analyses structure, SOL (deepseek-v4.1-flash-1017) edits code, and PIXEL (gemini-4-hydrogen) does independent QA. Four separate API keys — NOVA and SOL share a model but not a key — and every change goes issue → branch → pull request before merge.",
+    },
+    result: {
+      th: "รอบแก้ accessibility ใช้ 50 API calls 145,906 tokens ลดราว 87% เทียบกับทำเองทั้งหมด และ PIXEL จับเทสปลอมที่ grep ข้อความในไฟล์ได้ก่อน merge",
+      en: "The accessibility round took 50 API calls and 145,906 tokens — about 87% fewer than doing it solo — and PIXEL rejected a fake test that grepped the source instead of exercising behaviour.",
+    },
+    nextSteps: [
+      {
+        th: "เพิ่มหน้า dashboard สถานะงานของแต่ละ Agent",
+        en: "Add a dashboard showing each agent's task status",
+      },
+      {
+        th: "วัดต้นทุนต่อรอบให้แม่นขึ้นจาก usage ของ API",
+        en: "Track cost per round more precisely from API usage",
+      },
+    ],
+    highlights: [
+      {
+        th: "แยกคนเขียนโค้ดกับคนตรวจ QA คนละ Agent",
+        en: "Code author and QA reviewer are different agents",
+      },
+      {
+        th: "ทุก commit ผ่าน typecheck, node:test และ prerender build",
+        en: "Every commit passes typecheck, node:test and a prerender build",
+      },
+      {
+        th: "มีเทสกันข้อมูลเท็จและไฟล์ส่วนตัวหลุดเข้า public/",
+        en: "Tests guard against wrong facts and private files leaking into public/",
+      },
+    ],
+    stack: ["React Router 8", "TypeScript", "Vite 8", "Tailwind CSS 4", "GitHub CLI", "Hermes Agent"],
+    year: 2026,
+  },
 ];
 
 /** ตัวช่วยหาโปรเจกต์จาก slug */
