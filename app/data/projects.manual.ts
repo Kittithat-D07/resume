@@ -265,6 +265,58 @@ export const manualProjects: ManualProject[] = [
     stack: ["JavaScript", "HTML", "CSS"],
     year: 2025,
   },
+  {
+    repo: "Kittithat-D07/resume",
+    slug: "ai-agent-team",
+    featured: false,
+    showcase: "grid",
+    title: {
+      th: "การบริหารทีม AI Agent เพื่อพัฒนาและตรวจสอบเว็บ Portfolio",
+      en: "Running a team of AI agents to build and review this portfolio",
+    },
+    summary: {
+      th: "เว็บเรซูเม่นี้พัฒนาร่วมกันโดย AI 5 Agent คนละโมเดลและคนละบทบาท ผ่าน GitHub Issue → Branch → Pull Request",
+      en: "This résumé site is built by five AI agents on different models, each with one role, through GitHub issues → branches → pull requests.",
+    },
+    problem: {
+      th: "การให้ AI ตัวเดียวทำทุกอย่างทั้งออกแบบ เขียนโค้ด และตรวจงานเอง ทำให้คุณภาพต่ำและตรวจไม่เจอบั๊กของตัวเอง",
+      en: "One AI doing everything — design, code and self-review — gives weak quality: it cannot catch its own bugs.",
+    },
+    approach: {
+      th: "ใช้ 5 Agent แยกบทบาทและแยกโมเดล: ตัวหลักวางแผนและตรวจรับ, LUNA ตรวจ UX, NOVA วิเคราะห์โครงสร้าง, SOL แก้โค้ด และ PIXEL ตรวจ QA อิสระ โดยไม่มีใครตรวจงานตัวเอง ทุกงานผ่าน Issue → branch → PR ก่อน merge และเจ้าของโปรเจกต์เป็นคนตัดสินใจว่า merge หรือไม่",
+      en: "Five agents, split by role and by model: the main session plans and reviews, LUNA covers UX, NOVA analyses structure, SOL edits code, and PIXEL does independent QA — nobody reviews their own work. Every change goes issue → branch → pull request before merge, and the project owner decides what merges.",
+    },
+    result: {
+      th: "ทุกการเปลี่ยนแปลงผ่าน PR และถูกตรวจก่อน merge — เช่น PIXEL จับเทสปลอมที่ grep ข้อความในไฟล์แทนที่จะรันจริงได้ก่อน merge",
+      en: "Every change goes through a pull request and is reviewed before merge — PIXEL once rejected a fake test that grepped the source instead of exercising behaviour.",
+    },
+    nextSteps: [
+      {
+        th: "เพิ่มหน้า dashboard สถานะงานของแต่ละ Agent",
+        en: "Add a dashboard showing each agent's task status",
+      },
+      {
+        th: "วัดต้นทุนต่อรอบให้แม่นขึ้นจาก usage ของ API",
+        en: "Track cost per round more precisely from API usage",
+      },
+    ],
+    highlights: [
+      {
+        th: "แยกคนเขียนโค้ดกับคนตรวจ QA คนละ Agent",
+        en: "Code author and QA reviewer are different agents",
+      },
+      {
+        th: "ทุก commit ผ่าน typecheck, node:test และ prerender build",
+        en: "Every commit passes typecheck, node:test and a prerender build",
+      },
+      {
+        th: "มีเทสกันข้อมูลเท็จและไฟล์ส่วนตัวหลุดเข้า public/",
+        en: "Tests guard against wrong facts and private files leaking into public/",
+      },
+    ],
+    stack: ["React Router 8", "TypeScript", "Vite 8", "Tailwind CSS 4", "GitHub CLI", "Hermes Agent"],
+    year: 2026,
+  },
 ];
 
 /** ตัวช่วยหาโปรเจกต์จาก slug */
