@@ -12,7 +12,10 @@ export function Hero() {
   const { t, locale } = useLocale();
 
   const proofChips = [
-    { th: `${liveProjectCount} โปรเจกต์ที่ deploy แล้ว`, en: `${liveProjectCount} live projects` },
+    {
+      th: `${liveProjectCount} โปรเจกต์ที่ deploy แล้ว`,
+      en: `${liveProjectCount} live project${liveProjectCount === 1 ? "" : "s"}`,
+    },
     { th: `${totalCommits} commits`, en: `${totalCommits} commits` },
     { th: "Next.js + TypeScript + PostgreSQL", en: "Next.js + TypeScript + PostgreSQL" },
     { th: "วิศวกรรมคอมพิวเตอร์ · RMUTP · เกรด 3.52", en: "Computer Engineering · RMUTP · GPA 3.52" },

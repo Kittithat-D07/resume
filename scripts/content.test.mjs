@@ -123,6 +123,24 @@ test("role and experience copy says new grad + independent developer, not traine
   }
 });
 
+test("a repo homepage pointing back at the portfolio is not treated as a live demo", () => {
+  const projects = read("app/data/projects.ts");
+  assert.match(projects, /externalHomepage/, "projects.ts must filter self-referencing homepages");
+  assert.match(projects, /=== SITE_URL \? null/, "homepage equal to SITE_URL must resolve to null");
+
+  const snapshot = JSON.parse(read("app/data/github.json"));
+  const resumeRepo = Object.values(snapshot.users ?? {})
+    .flat()
+    .find((repo) => repo.fullName === "Kittithat-D07/resume");
+  if (resumeRepo?.homepage) {
+    assert.equal(
+      resumeRepo.homepage.replace(/\/$/, ""),
+      "https://resume-chi-beryl-35.vercel.app",
+      "the portfolio repo homepage should point at the live site",
+    );
+  }
+});
+
 test("no dead demo hostnames are left in shipped content", () => {
   const dead = ["restaurant-qr-order-sigma.vercel.app", "fly-seven-sooty.vercel.app"];
   const files = [

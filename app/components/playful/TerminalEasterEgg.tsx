@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "~/context/locale";
 import { profile } from "~/data/profile";
-import { projects, liveProjectCount, totalCommits } from "~/data/projects";
+import { visibleProjects, liveProjectCount, totalCommits } from "~/data/projects";
 import { Icon } from "~/components/ui/Icon";
 
 type Line = { kind: "input" | "output" | "error" | "system"; text: string };
@@ -81,12 +81,12 @@ export function TerminalEasterEgg() {
           `        ${profile.name.en}`,
           `        ${"-".repeat(profile.name.en.length)}`,
           "OS      : Web Browser",
-          "Host    : Cloudflare Pages",
+          "Host    : Vercel",
           "Shell   : portfolio-sh",
           `Uptime  : since ${new Date().getFullYear()}`,
-          `Projects: ${projects.length} (${liveProjectCount} live)`,
+          `Projects: ${visibleProjects.length} (${liveProjectCount} live)`,
           `Commits : ${totalCommits}`,
-          "Stack   : Next.js, TypeScript, PostgreSQL",
+          "Stack   : React Router, Vite, TypeScript",
           "Memory  : ∞ coffee",
         ];
         for (const line of output) push({ kind: "output", text: line });
@@ -102,7 +102,7 @@ export function TerminalEasterEgg() {
       }
       case "ls":
       case "ls projects": {
-        for (const project of projects) {
+        for (const project of visibleProjects) {
           push({
             kind: "output",
             text: `${project.slug.padEnd(24)} ${project.stack.slice(0, 3).join(", ")}`,

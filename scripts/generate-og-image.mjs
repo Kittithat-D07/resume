@@ -59,7 +59,16 @@ async function main() {
   }
 
   await mkdir(resolve(ROOT, "public"), { recursive: true });
-  await copyFile(SOURCE, TEMP_HTML);
+
+  // ตัวเลขโปรเจกต์ต้องตรงกับหน้าเว็บ ไม่ hardcode ในเทมเพลต
+  const { manualProjects } = await import("../app/data/projects.manual.ts");
+  const visible = manualProjects.filter((project) => project.showcase !== "hidden");
+  const projectsChip = `${visible.length} projects with source code`;
+  await writeFile(
+    TEMP_HTML,
+    (await readFile(SOURCE, "utf8")).replace(/\{\{PROJECTS_CHIP\}\}/g, projectsChip),
+    "utf8",
+  );
 
   // ใช้ file:// URL เพื่อไม่ต้องเปิด dev server
   const fileUrl = `file:///${TEMP_HTML.replace(/\\/g, "/").replace(/^\//, "")}`;

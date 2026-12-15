@@ -118,9 +118,9 @@ function FeaturedProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 text-sm">
-        {project.repo?.homepage ? (
+        {project.liveUrl ? (
           <a
-            href={project.repo.homepage}
+            href={project.liveUrl}
             target="_blank"
             rel="noreferrer noopener"
             className="relative z-10 inline-flex items-center gap-1.5 font-medium text-[var(--color-accent-strong)] transition-colors hover:underline"

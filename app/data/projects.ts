@@ -1,5 +1,13 @@
 import githubData from "./github.json";
 import { manualProjects, type ManualProject } from "./projects.manual";
+import { SITE_URL } from "./site";
+
+/** URL ภายนอกของ repo — ถ้า homepage ชี้กลับมาที่เว็บนี้เอง (repo ของพอร์ตโฟลิโอ) ถือว่าไม่มี demo */
+const externalHomepage = (repo: GitHubRepo | null): string | null => {
+  const url = repo?.homepage?.trim();
+  if (!url) return null;
+  return url.replace(/\/$/, "") === SITE_URL ? null : url;
+};
 
 export type GitHubRepo = {
   name: string;
@@ -44,6 +52,8 @@ export type Project = Omit<ManualProject, "repo"> & {
   repoFullName: string;
   /** ข้อมูล repo ที่ดึงมาจาก GitHub API (null ถ้าดึงไม่ได้) */
   repo: GitHubRepo | null;
+  /** URL ของ demo ที่อยู่คนละโดเมนกับพอร์ตโฟลิโอ (null ถ้าไม่มี) */
+  liveUrl: string | null;
   /** มี live demo แล้วหรือยัง */
   isLive: boolean;
   commits: number | null;
@@ -58,7 +68,8 @@ export const projects: Project[] = manualProjects.map((manual) => {
     ...manual,
     repoFullName: manual.repo,
     repo,
-    isLive: Boolean(repo?.homepage),
+    liveUrl: externalHomepage(repo),
+    isLive: Boolean(externalHomepage(repo)),
     commits: repo?.commits ?? null,
     stars: repo?.stars ?? 0,
     languages: repo?.languages ?? [],

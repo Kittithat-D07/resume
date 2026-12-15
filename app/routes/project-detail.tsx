@@ -102,9 +102,9 @@ export default function ProjectDetail() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2.5">
-          {project.repo?.homepage ? (
+          {project.liveUrl ? (
             <a
-              href={project.repo.homepage}
+              href={project.liveUrl}
               target="_blank"
               rel="noreferrer noopener"
               className="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-sm font-medium text-[var(--color-canvas)] transition-transform duration-200 hover:-translate-y-0.5"

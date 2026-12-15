@@ -14,7 +14,7 @@ export const links = () => [{ rel: "canonical", href: `${SITE_URL}/` }];
 
 export const meta: MetaFunction = () => {
   const title = `${profile.name.en} — ${profile.role.en}`;
-  const description = `Portfolio of ${profile.name.en}, a ${profile.role.en.toLowerCase()} building full-stack web apps with React, TypeScript and PostgreSQL. ${liveProjectCount} live projects, source code included.`;
+  const description = `Portfolio of ${profile.name.en}, a ${profile.role.en.toLowerCase()} building full-stack web apps with React, TypeScript and PostgreSQL. ${liveProjectCount} live project${liveProjectCount === 1 ? "" : "s"}, source code included.`;
 
   return [
     { title },

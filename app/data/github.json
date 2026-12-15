@@ -1,18 +1,66 @@
 {
-  "syncedAt": "2026-12-15T18:30:22.051Z",
+  "syncedAt": "2026-12-15T19:54:17.182Z",
   "users": {
     "Kittithat-D07": [
       {
-        "name": "Fly",
-        "fullName": "Kittithat-D07/Fly",
+        "name": "resume",
+        "fullName": "Kittithat-D07/resume",
         "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/Fly",
-        "description": null,
-        "homepage": null,
-        "language": "JavaScript",
+        "url": "https://github.com/Kittithat-D07/resume",
+        "description": "Portfolio site built with React Router 8 + Vite — prerendered static, per-project case studies, full OG/preview metadata.",
+        "homepage": "https://resume-chi-beryl-35.vercel.app",
+        "language": "TypeScript",
         "languages": [
           {
+            "name": "TypeScript",
+            "percent": 72.7
+          },
+          {
             "name": "JavaScript",
+            "percent": 16
+          },
+          {
+            "name": "HTML",
+            "percent": 8.3
+          },
+          {
+            "name": "CSS",
+            "percent": 2.9
+          }
+        ],
+        "stars": 0,
+        "forks": 0,
+        "isFork": false,
+        "isTemplate": false,
+        "topics": [
+          "portfolio",
+          "react-router",
+          "resume",
+          "static-site",
+          "tailwindcss",
+          "typescript",
+          "vite"
+        ],
+        "sizeKb": 4392,
+        "commits": 17,
+        "createdAt": "2026-11-26T16:42:55Z",
+        "updatedAt": "2026-12-15T19:52:03Z",
+        "pushedAt": "2026-12-15T19:35:28Z",
+        "hasPages": false,
+        "license": null,
+        "openIssues": 0
+      },
+      {
+        "name": "ecu-hud",
+        "fullName": "Kittithat-D07/ecu-hud",
+        "owner": "Kittithat-D07",
+        "url": "https://github.com/Kittithat-D07/ecu-hud",
+        "description": "Automotive head-up display (ECU HUD) — fast-reading in-car data screen.",
+        "homepage": null,
+        "language": "HTML",
+        "languages": [
+          {
+            "name": "HTML",
             "percent": 100
           }
         ],
@@ -20,12 +68,57 @@
         "forks": 0,
         "isFork": false,
         "isTemplate": false,
-        "topics": [],
-        "sizeKb": 9,
-        "commits": 10,
-        "createdAt": "2025-11-28T19:46:00Z",
-        "updatedAt": "2026-12-15T18:18:33Z",
-        "pushedAt": "2025-11-29T09:38:43Z",
+        "topics": [
+          "canvas",
+          "hud",
+          "javascript"
+        ],
+        "sizeKb": 463,
+        "commits": 34,
+        "createdAt": "2026-08-25T19:47:24Z",
+        "updatedAt": "2026-12-15T19:51:36Z",
+        "pushedAt": "2026-08-31T17:04:50Z",
+        "hasPages": true,
+        "license": null,
+        "openIssues": 0
+      },
+      {
+        "name": "secure-auth",
+        "fullName": "Kittithat-D07/secure-auth",
+        "owner": "Kittithat-D07",
+        "url": "https://github.com/Kittithat-D07/secure-auth",
+        "description": "Authentication system — salted password hashing, expiring session tokens, password strength checks and rate limiting.",
+        "homepage": null,
+        "language": "JavaScript",
+        "languages": [
+          {
+            "name": "JavaScript",
+            "percent": 69.2
+          },
+          {
+            "name": "CSS",
+            "percent": 30.2
+          },
+          {
+            "name": "HTML",
+            "percent": 0.6
+          }
+        ],
+        "stars": 0,
+        "forks": 0,
+        "isFork": false,
+        "isTemplate": false,
+        "topics": [
+          "authentication",
+          "nodejs",
+          "security",
+          "session"
+        ],
+        "sizeKb": 71956,
+        "commits": 43,
+        "createdAt": "2026-03-10T04:58:57Z",
+        "updatedAt": "2026-12-15T19:51:35Z",
+        "pushedAt": "2026-03-14T02:24:04Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
@@ -35,7 +128,7 @@
         "fullName": "Kittithat-D07/Order",
         "owner": "Kittithat-D07",
         "url": "https://github.com/Kittithat-D07/Order",
-        "description": null,
+        "description": "Restaurant QR order system — Next.js + TypeScript + Supabase (PostgreSQL), 3 roles with row-level security, QR PromptPay checkout.",
         "homepage": "https://order-sand-delta.vercel.app/demo",
         "language": "JavaScript",
         "languages": [
@@ -68,67 +161,34 @@
         "forks": 0,
         "isFork": false,
         "isTemplate": false,
-        "topics": [],
+        "topics": [
+          "nextjs",
+          "postgresql",
+          "qr-code",
+          "restaurant",
+          "supabase",
+          "typescript"
+        ],
         "sizeKb": 10262,
         "commits": 78,
         "createdAt": "2026-10-11T17:59:50Z",
-        "updatedAt": "2026-12-15T18:18:32Z",
+        "updatedAt": "2026-12-15T19:51:21Z",
         "pushedAt": "2026-10-30T11:04:10Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
       },
       {
-        "name": "resume",
-        "fullName": "Kittithat-D07/resume",
+        "name": "Fly",
+        "fullName": "Kittithat-D07/Fly",
         "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/resume",
+        "url": "https://github.com/Kittithat-D07/Fly",
         "description": null,
         "homepage": null,
-        "language": "TypeScript",
+        "language": "JavaScript",
         "languages": [
-          {
-            "name": "TypeScript",
-            "percent": 74.2
-          },
           {
             "name": "JavaScript",
-            "percent": 14.2
-          },
-          {
-            "name": "HTML",
-            "percent": 8.6
-          },
-          {
-            "name": "CSS",
-            "percent": 3
-          }
-        ],
-        "stars": 0,
-        "forks": 0,
-        "isFork": false,
-        "isTemplate": false,
-        "topics": [],
-        "sizeKb": 4336,
-        "commits": 15,
-        "createdAt": "2026-11-26T16:42:55Z",
-        "updatedAt": "2026-11-26T16:43:44Z",
-        "pushedAt": "2026-12-15T18:23:21Z",
-        "hasPages": false,
-        "license": null,
-        "openIssues": 0
-      },
-      {
-        "name": "ecu-hud",
-        "fullName": "Kittithat-D07/ecu-hud",
-        "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/ecu-hud",
-        "description": null,
-        "homepage": null,
-        "language": "HTML",
-        "languages": [
-          {
-            "name": "HTML",
             "percent": 100
           }
         ],
@@ -137,12 +197,12 @@
         "isFork": false,
         "isTemplate": false,
         "topics": [],
-        "sizeKb": 463,
-        "commits": 34,
-        "createdAt": "2026-08-25T19:47:24Z",
-        "updatedAt": "2026-08-31T17:10:41Z",
-        "pushedAt": "2026-08-31T17:04:50Z",
-        "hasPages": true,
+        "sizeKb": 9,
+        "commits": 10,
+        "createdAt": "2025-11-28T19:46:00Z",
+        "updatedAt": "2026-12-15T18:18:33Z",
+        "pushedAt": "2025-11-29T09:38:43Z",
+        "hasPages": false,
         "license": null,
         "openIssues": 0
       },
@@ -242,42 +302,6 @@
         "createdAt": "2026-03-22T11:13:08Z",
         "updatedAt": "2026-05-12T01:41:20Z",
         "pushedAt": "2026-05-12T01:41:15Z",
-        "hasPages": false,
-        "license": null,
-        "openIssues": 0
-      },
-      {
-        "name": "secure-auth",
-        "fullName": "Kittithat-D07/secure-auth",
-        "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/secure-auth",
-        "description": null,
-        "homepage": null,
-        "language": "JavaScript",
-        "languages": [
-          {
-            "name": "JavaScript",
-            "percent": 69.2
-          },
-          {
-            "name": "CSS",
-            "percent": 30.2
-          },
-          {
-            "name": "HTML",
-            "percent": 0.6
-          }
-        ],
-        "stars": 0,
-        "forks": 0,
-        "isFork": false,
-        "isTemplate": false,
-        "topics": [],
-        "sizeKb": 71956,
-        "commits": 43,
-        "createdAt": "2026-03-10T04:58:57Z",
-        "updatedAt": "2026-03-12T06:24:13Z",
-        "pushedAt": "2026-03-14T02:24:04Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
