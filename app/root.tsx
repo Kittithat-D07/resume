@@ -17,8 +17,6 @@ import { Nav } from "~/components/layout/Nav";
 import { Footer } from "~/components/layout/Footer";
 import { ScrollProgress } from "~/components/layout/ScrollProgress";
 import { CommandPalette } from "~/components/playful/CommandPalette";
-import { KonamiCode } from "~/components/playful/KonamiCode";
-import { AchievementTracker } from "~/components/playful/AchievementTracker";
 import { profile } from "~/data/profile";
 import { withBase } from "~/utils/base";
 
@@ -61,8 +59,6 @@ export function Layout({ children }: { children: ReactNode }) {
 
               <Footer />
               <CommandPalette />
-              <KonamiCode />
-              <AchievementTracker />
             </ToastProvider>
           </LocaleProvider>
         </ThemeProvider>

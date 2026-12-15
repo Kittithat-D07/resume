@@ -7,6 +7,7 @@ import { BentoCard, CardLabel } from "~/components/bento/BentoCard";
 import { Badge, Icon } from "~/components/ui/Icon";
 import { Reveal } from "~/components/ui/Reveal";
 import { withBase } from "~/utils/base";
+import { SITE_URL } from "~/data/site";
 
 export const meta: MetaFunction<{ params: { slug?: string } }> = ({ params }) => {
   const project = params.slug ? getProject(params.slug) : undefined;
@@ -20,11 +21,14 @@ export const meta: MetaFunction<{ params: { slug?: string } }> = ({ params }) =>
   return [
     { title },
     { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: `${SITE_URL}/projects/${params.slug}` },
     { property: "og:type", content: "article" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: withBase("/og-image.png") },
+    { property: "og:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
+    { property: "og:url", content: `${SITE_URL}/projects/${params.slug}` },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
   ];
 };
 

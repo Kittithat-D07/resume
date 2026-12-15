@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Localized } from "~/data/profile";
+import { syncDocumentLang } from "./locale-lang";
 
 export type Locale = "th" | "en";
 
@@ -27,6 +28,11 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       setLocaleState(stored);
     }
   }, []);
+
+  // ให้ <html lang> ตามภาษาที่เลือก
+  useEffect(() => {
+    syncDocumentLang(document, locale);
+  }, [locale]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);

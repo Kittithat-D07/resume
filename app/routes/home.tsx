@@ -8,10 +8,13 @@ import { ContactSection } from "~/components/sections/ContactSection";
 import { profile } from "~/data/profile";
 import { liveProjectCount, projects } from "~/data/projects";
 import { withBase } from "~/utils/base";
+import { SITE_URL } from "~/data/site";
+
+export const links = () => [{ rel: "canonical", href: `${SITE_URL}/` }];
 
 export const meta: MetaFunction = () => {
   const title = `${profile.name.en} — ${profile.role.en}`;
-  const description = `Portfolio of ${profile.name.en}, a ${profile.role.en.toLowerCase()} building full-stack web apps with Next.js, TypeScript and PostgreSQL. ${liveProjectCount} live projects, source code included.`;
+  const description = `Portfolio of ${profile.name.en}, a ${profile.role.en.toLowerCase()} building full-stack web apps with React, TypeScript and PostgreSQL. ${liveProjectCount} live projects, source code included.`;
 
   return [
     { title },
@@ -21,15 +24,15 @@ export const meta: MetaFunction = () => {
     { property: "og:type", content: "website" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: withBase("/og-image.png") },
-    { property: "og:url", content: "https://kittithat.dev" },
+    { property: "og:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
+    { property: "og:url", content: `${SITE_URL}/` },
     { property: "og:locale", content: "th_TH" },
     { property: "og:locale:alternate", content: "en_US" },
 
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
-    { name: "twitter:image", content: withBase("/og-image.png") },
+    { name: "twitter:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
 
     {
       "script:ld+json": {
@@ -39,7 +42,7 @@ export const meta: MetaFunction = () => {
         alternateName: profile.name.th,
         jobTitle: profile.role.en,
         email: `mailto:${profile.email}`,
-        url: "https://kittithat.dev",
+        url: SITE_URL,
         sameAs: [profile.githubPrimary, profile.githubSecondary, profile.linkedin],
         knowsAbout: [
           "TypeScript",
@@ -52,7 +55,7 @@ export const meta: MetaFunction = () => {
         ],
         alumniOf: {
           "@type": "CollegeOrUniversity",
-          name: "Royal Military Institute of Technology, Phra Nakhon (RMUTP)",
+          name: "Rajamangala University of Technology Phra Nakhon (RMUTP)",
         },
       },
     },
