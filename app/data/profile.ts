@@ -53,8 +53,8 @@ export const profile = {
 
   /** สถานะการรับงาน — แสดงเป็นจุดเขียวใน hero */
   availability: {
-    th: "พร้อมรับงาน / สมัครงานที่เปิดรับสมัคร",
-    en: "Available for work / open to new roles",
+    th: "เปิดรับโอกาสงานแรก",
+    en: "Seeking my first software engineering role",
   } satisfies Localized,
 
   /** ชนิดงานที่สนใจรับ */
@@ -82,15 +82,15 @@ export const education = [
   {
     school: {
       th: "มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร (RMUTP)",
-      en: "Royal Military Institute of Technology, Phra Nakhon (RMUTP)",
+      en: "Rajamangala University of Technology Phra Nakhon (RMUTP)",
     } satisfies Localized,
     degree: {
       th: "วิศวกรรมคอมพิวเตอร์",
       en: "B.Eng. Computer Engineering",
     } satisfies Localized,
     period: {
-      th: "พ.ศ. 2567 – 2570",
-      en: "2024 – 2027",
+      th: "จบปี 2569",
+      en: "Graduated 2026",
     } satisfies Localized,
     location: {
       th: "กรุงเทพมหานคร ประเทศไทย",
@@ -119,8 +119,8 @@ export const experience = [
       en: "Self-directed projects",
     } satisfies Localized,
     period: {
-      th: "พ.ศ. 2568 – ปัจจุบัน",
-      en: "2025 – Present",
+      th: "พ.ศ. 2568 – 2569",
+      en: "2025 – 2026",
     } satisfies Localized,
     points: [
       {

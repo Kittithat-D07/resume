@@ -12,7 +12,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const OUT_FILE = resolve(ROOT, "public/sitemap.xml");
 
-const SITE_URL = (process.env.SITE_URL ?? "https://kittithat.dev").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL ?? process.env.VITE_SITE_URL ?? "https://resume-chi-beryl-35.vercel.app").replace(/\/$/, "");
 /** ถ้า deploy บน GitHub Pages ให้ใส่ path ของ repo ด้วย (เช่น BASE_PATH=/resume/) */
 const BASE_PATH = process.env.BASE_PATH && process.env.BASE_PATH !== "/" ? process.env.BASE_PATH.replace(/\/$/, "") : "";
 

@@ -68,6 +68,15 @@ export function Hero() {
               >
                 {locale === "th" ? "ติดต่อผม" : "Get in touch"}
               </a>
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line-strong)] px-3.5 py-2 text-xs font-medium transition-colors duration-200 hover:bg-[var(--color-surface-muted)] sm:px-4 sm:py-2.5 sm:text-sm"
+              >
+                <Icon name="download" className="size-3.5 sm:size-4" />
+                {locale === "th" ? "ดูเรซูเม่ (PDF)" : "View résumé (PDF)"}
+              </a>
             </div>
           </BentoCard>
         </Reveal>

@@ -1,0 +1,44 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(resolve(ROOT, p), "utf8");
+
+test("education facts are correct in profile data", () => {
+  const profile = read("app/data/profile.ts");
+  assert.match(profile, /Rajamangala University of Technology Phra Nakhon \(RMUTP\)/);
+  assert.doesNotMatch(profile, /Royal Military Institute/);
+  assert.match(profile, /จบปี 2569/);
+  assert.match(profile, /Graduated 2026/);
+  assert.doesNotMatch(profile, /2024 – 2027|2567 – 2570/);
+  assert.match(profile, /3\.52/);
+});
+
+test("CV source matches the corrected facts", () => {
+  const cv = read("scripts/resume.html");
+  assert.match(cv, /Graduated 2026 · GPA 3\.52/);
+  assert.match(cv, /Rajamangala University of Technology Phra Nakhon \(RMUTP\)/);
+  assert.doesNotMatch(cv, /Royal Military Institute|2024 – 2027/);
+  assert.doesNotMatch(cv, /Generated from the portfolio site/);
+});
+
+test("no leftover placeholder or private-looking assets in public", () => {
+  assert.equal(existsSync(resolve(ROOT, "public/resume.md")), false);
+  assert.equal(existsSync(resolve(ROOT, "public/_compare.png")), false);
+  assert.equal(existsSync(resolve(ROOT, "public/_sheet4.png")), false);
+  assert.equal(existsSync(resolve(ROOT, "me.jpg")), false);
+  assert.equal(existsSync(resolve(ROOT, "public/portrait.jpg")), true);
+});
+
+test("SEO metadata uses the deployed origin and absolute image URLs", () => {
+  const home = read("app/routes/home.tsx");
+  const site = read("app/data/site.ts");
+  assert.match(site, /resume-chi-beryl-35\.vercel\.app/);
+  assert.match(home, /SITE_URL/);
+  assert.doesNotMatch(home, /kittithat\.dev/);
+  assert.match(home, /og:image", content: `\$\{SITE_URL\}/);
+  assert.match(home, /rel: "canonical"/);
+});

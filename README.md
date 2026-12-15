@@ -41,6 +41,8 @@ npm run dev          # http://localhost:5173
 | `npm run sync:github` | ดึงข้อมูล repo จาก GitHub API → `app/data/github.json` |
 | `npm run sitemap` | สร้าง `public/sitemap.xml` ใหม่ |
 | `npm run check:links` | ตรวจลิงก์ภายใน/ไฟล์ static/ลิงก์ภายนอกก่อน deploy |
+| `npm test` | ตรวจข้อมูลการศึกษาที่แก้แล้ว + กันไฟล์ส่วนตัวหลุดเข้า `public/` |
+| `npm run verify` | `test` + `typecheck` (รันก่อนเปิด PR) |
 | `npm run resume` | สร้าง `public/resume.pdf` ใหม่จาก `scripts/resume.html` |
 | `npm run og:image` | สร้าง `public/og-image.png` ใหม่ (1200×630) |
 
@@ -155,7 +157,8 @@ npm run sync:github
    | Node version | `22` (Environment variable `NODE_VERSION=22`) |
 4. **Save and Deploy** → ได้ URL เช่น `https://your-repo.pages.dev`
 
-`public/_headers` (cache + security headers) และ `public/_redirects` (SPA fallback) จะถูกอ่านอัตโนมัติ
+`public/_headers` (cache + security headers) และ `public/_redirects` (SPA fallback) จะถูกอ่านอัตโนมัติเฉพาะกับ Cloudflare Pages / Netlify
+ถ้า deploy บน Vercel ค่า cache header ให้ดูที่ `vercel.json` แทน (Vercel ไม่อ่านไฟล์ `_headers`)
 
 **วิธีที่ 2 — Deploy จาก GitHub Actions (สร้างไว้ให้แล้ว)**
 
@@ -219,9 +222,9 @@ GitHub Pages เสิร์ฟไฟล์จาก `/<ชื่อ-repo>/` จ
 │  │  ├─ bento/                 # BentoCard
 │  │  ├─ sections/              # Hero, Projects, Skills, About, Experience, Contact
 │  │  ├─ ui/                    # Icon, Reveal, Toast
-│  │  └─ playful/               # CommandPalette, TerminalEasterEgg, KonamiCode, AchievementTracker
+│  │  └─ playful/               # CommandPalette, TerminalEasterEgg
 │  ├─ context/                  # theme.tsx, locale.tsx
-│  ├─ data/                     # profile, skills, projects.manual, projects, github.json
+│  ├─ data/                     # profile, skills, projects.manual, projects, site, github.json
 │  ├─ utils/base.ts             # withBase() สำหรับ GitHub Pages
 │  └─ styles/app.css            # Tailwind v4 @theme tokens
 ├─ scripts/
@@ -260,7 +263,7 @@ GitHub Pages เสิร์ฟไฟล์จาก `/<ชื่อ-repo>/` จ
 - [ ] Pin 3 repo บน GitHub profile + เขียน README อังกฤษ + เพิ่ม description/topics
 - [ ] ทำ LinkedIn profile ให้ตรงกับเว็บนี้
 - [ ] อัปโหลด `resume.pdf` ใหม่ (`npm run resume`) แล้วแก้ใน Cloudflare ไม่ได้ — แก้ `scripts/resume.html` แล้วรันใหม่
-- [ ] รัน `npm run check:links && npm run build` ก่อน push
+- [ ] รัน `npm run check:links && npm test && npm run build` ก่อน push
 
 ---
 

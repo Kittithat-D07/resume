@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /404
 
-Sitemap: https://kittithat.dev/sitemap.xml
+Sitemap: https://resume-chi-beryl-35.vercel.app/sitemap.xml
