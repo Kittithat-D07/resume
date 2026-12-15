@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { useLocale } from "~/context/locale";
 import { profile } from "~/data/profile";
-import { liveProjectCount, totalCommits } from "~/data/projects";
+import { sourceCodeCount, totalCommits } from "~/data/projects";
 import { BentoCard, CardLabel } from "~/components/bento/BentoCard";
 import { Icon } from "~/components/ui/Icon";
 import { Reveal } from "~/components/ui/Reveal";
@@ -13,8 +13,8 @@ export function Hero() {
 
   const proofChips = [
     {
-      th: `${liveProjectCount} โปรเจกต์ที่ deploy แล้ว`,
-      en: `${liveProjectCount} live project${liveProjectCount === 1 ? "" : "s"}`,
+      th: `${sourceCodeCount} โปรเจกต์พร้อมซอร์สโค้ด`,
+      en: `${sourceCodeCount} projects with source code`,
     },
     { th: `${totalCommits} commits`, en: `${totalCommits} commits` },
     { th: "Next.js + TypeScript + PostgreSQL", en: "Next.js + TypeScript + PostgreSQL" },

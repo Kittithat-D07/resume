@@ -96,6 +96,9 @@ export const totalCommits = allRepos
 /** จำนวนโปรเจกต์ที่ deploy แล้ว */
 export const liveProjectCount = projects.filter((p) => p.isLive).length;
 
+/** จำนวนโปรเจกต์ที่เปิดซอร์สโค้ดให้อ่าน (ทุกตัวที่แสดงบนเว็บ ยกเว้นที่ถูกซ่อน) */
+export const sourceCodeCount = visibleProjects.length;
+
 /** ภาษาที่ใช้บ่อยที่สุดจากทุก repo (ไม่นับ fork) */
 export const topLanguages = (() => {
   const totals = new Map<string, number>();

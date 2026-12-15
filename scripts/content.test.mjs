@@ -141,6 +141,16 @@ test("a repo homepage pointing back at the portfolio is not treated as a live de
   }
 });
 
+test("hero proof chip leads with source-code count, not the live-demo count", () => {
+  const hero = read("app/components/sections/Hero.tsx");
+  const home = read("app/routes/home.tsx");
+  assert.match(hero, /sourceCodeCount/);
+  assert.doesNotMatch(hero, /live projects/, "hero must not advertise a plural live-demo count");
+  assert.match(hero, /โปรเจกต์พร้อมซอร์สโค้ด/);
+  assert.match(home, /sourceCodeCount/);
+  assert.doesNotMatch(home, /live project/);
+});
+
 test("no dead demo hostnames are left in shipped content", () => {
   const dead = ["restaurant-qr-order-sigma.vercel.app", "fly-seven-sooty.vercel.app"];
   const files = [
