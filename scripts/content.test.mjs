@@ -89,6 +89,15 @@ test("ai-agent-team copy avoids unverifiable claims and hard-coded model version
   }
 });
 
+test("hidden projects stay out of the sitemap and the prerender list", () => {
+  const sitemap = read("public/sitemap.xml");
+  const config = read("react-router.config.ts");
+  for (const slug of ["fly"]) {
+    assert.ok(!sitemap.includes(`/projects/${slug}`), `sitemap.xml still lists hidden project ${slug}`);
+  }
+  assert.match(config, /showcase !== "hidden"/, "prerender list must skip hidden projects");
+});
+
 test("no dead demo hostnames are left in shipped content", () => {
   const dead = ["restaurant-qr-order-sigma.vercel.app", "fly-seven-sooty.vercel.app"];
   const files = [
@@ -116,8 +125,14 @@ test("every homepage in the synced GitHub snapshot is a well-formed https URL", 
 });
 
 test("every project page has its own 1200x630 OG image on disk", async () => {
-  const { manualProjects } = await import("../app/data/projects.manual.ts");
-  for (const { slug } of manualProjects) {
+  // อ่าน slug ตรงจากไฟล์ (import data layer ไม่ได้ในเทสต์เพราะ github.json ต้องใช้ import attribute)
+  const blocks = read("app/data/projects.manual.ts").split(/\r?\n\s*\{\r?\n/);
+  const slugs = blocks
+    .filter((block) => !/showcase:\s*"hidden"/.test(block))
+    .map((block) => block.match(/slug:\s*"([^"]+)"/)?.[1])
+    .filter(Boolean);
+  assert.ok(slugs.length >= 5, `expected at least 5 visible projects, got ${slugs.length}`);
+  for (const slug of slugs) {
     const file = resolve(ROOT, `public/og/projects/${slug}.png`);
     assert.ok(existsSync(file), `missing OG image for project "${slug}" (public/og/projects/${slug}.png)`);
     const bytes = readFileSync(file);

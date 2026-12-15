@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { useLocale } from "~/context/locale";
-import { projects } from "~/data/projects";
+import { visibleProjects } from "~/data/projects";
 import { profile } from "~/data/profile";
 import { Icon } from "~/components/ui/Icon";
 
@@ -42,7 +42,7 @@ export function CommandPalette() {
       { id: "nav-contact", label: locale === "th" ? "ไปที่ ติดต่อ" : "Go to Contact", group: nav, run: scrollTo("contact") },
     ];
 
-    const projectCommands: Command[] = projects.map((project) => ({
+    const projectCommands: Command[] = visibleProjects.map((project) => ({
       id: `project-${project.slug}`,
       label: `${project.title.en} · ${project.year}`,
       hint: project.isLive ? "LIVE" : undefined,

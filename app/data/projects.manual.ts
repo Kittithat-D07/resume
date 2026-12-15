@@ -55,8 +55,8 @@ export const manualProjects: ManualProject[] = [
       en: "Built a Next.js (App Router) + TypeScript app opened from a QR code on the table. Customers browse the live menu by category, adjust quantities, and place orders instantly. The admin side splits permissions between owners (admin) and staff (staff) who only see their own orders. Menu and order data live in PostgreSQL through Supabase with row-level security, and checkout goes through QR PromptPay.",
     },
     result: {
-      th: "ระบบ deploy อยู่จริงที่ order-sand-delta.vercel.app/demo และใช้งานได้ครบทั้ง 3 บทบาท (ลูกค้า / พนักงาน / ผู้ดูแล) มีระบบสต็อกและ audit log บนฐานข้อมูลจริง พร้อม seed ข้อมูลตัวอย่างสำหรับทดสอบทุก branch และทุก role",
-      en: "Deployed and live at order-sand-delta.vercel.app/demo, covering all three roles (customer / staff / admin). Inventory and an audit log run against a real database, with seed data so every branch and role is testable out of the box.",
+      th: "ระบบ deploy อยู่จริงที่ order-sand-delta.vercel.app รองรับ 3 บทบาท (ลูกค้า / พนักงาน / ผู้ดูแล) โดยหน้า /demo ให้ทดลองหน้าจอฝั่งลูกค้าได้ทันทีโดยไม่ต้องเข้าสู่ระบบ มีระบบสต็อกและ audit log บนฐานข้อมูลจริงพร้อม seed ข้อมูลตัวอย่างสำหรับทดสอบ",
+      en: "Deployed and live at order-sand-delta.vercel.app, covering three roles (customer / staff / admin). The /demo page lets you try the customer-side UI without signing in, backed by real inventory, an audit log and seeded sample data.",
     },
     nextSteps: [
       {

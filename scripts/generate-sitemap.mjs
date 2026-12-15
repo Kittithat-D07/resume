@@ -18,7 +18,16 @@ const BASE_PATH = process.env.BASE_PATH && process.env.BASE_PATH !== "/" ? proce
 
 async function readSlugs() {
   const source = await readFile(resolve(ROOT, "app/data/projects.manual.ts"), "utf8");
-  return [...source.matchAll(/slug:\s*"([^"]+)"/g)].map((match) => match[1]);
+  // แบ่งทีละบล็อกโปรเจกต์ แล้วข้ามบล็อกที่ประกาศ showcase: "hidden"
+  const blocks = source.split(/\r?\n\s*\{\r?\n/);
+  const slugs = [];
+  for (const block of blocks) {
+    const slug = block.match(/slug:\s*"([^"]+)"/);
+    if (!slug) continue;
+    if (/showcase:\s*"hidden"/.test(block)) continue;
+    slugs.push(slug[1]);
+  }
+  return slugs;
 }
 
 function entry({ loc, lastmod, priority, changefreq }) {

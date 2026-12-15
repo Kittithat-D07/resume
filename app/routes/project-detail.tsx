@@ -1,4 +1,4 @@
-import type { MetaFunction } from "react-router";
+import type { LoaderFunctionArgs, MetaFunction } from "react-router";
 import { Link, useParams } from "react-router";
 import { getProject, projects } from "~/data/projects";
 import { useLocale } from "~/context/locale";
@@ -8,6 +8,17 @@ import { Badge, Icon } from "~/components/ui/Icon";
 import { Reveal } from "~/components/ui/Reveal";
 import { withBase } from "~/utils/base";
 import { SITE_URL } from "~/data/site";
+
+/**
+ * โปรเจกต์ที่ถูกซ่อน (showcase: "hidden") หรือ slug ที่ไม่มีอยู่จริง ต้องตอบ 404
+ * ไม่ใช่หน้าว่างที่ยังติดชื่อโปรเจกต์ไว้ใน meta/sitemap
+ */
+export function loader({ params }: LoaderFunctionArgs) {
+  if (!params.slug || !getProject(params.slug)) {
+    throw new Response("Not Found", { status: 404 });
+  }
+  return null;
+}
 
 export const meta: MetaFunction<{ params: { slug?: string } }> = ({ params }) => {
   const project = params.slug ? getProject(params.slug) : undefined;

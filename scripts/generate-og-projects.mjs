@@ -78,6 +78,7 @@ async function main() {
   await mkdir(OUT_DIR, { recursive: true });
 
   for (const project of manualProjects) {
+    if (project.showcase === "hidden") continue;
     const chips = project.stack
       .slice(0, 4)
       .map((tech) => `<div class="chip">${escapeHtml(tech)}</div>`)

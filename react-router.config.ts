@@ -10,7 +10,12 @@ export default {
   // to HTML at build time so recruiters and crawlers can read the content
   // without executing JavaScript.
   ssr: false,
-  prerender: ["/", ...manualProjects.map((project) => `/projects/${project.slug}`)],
+  prerender: [
+    "/",
+    ...manualProjects
+      .filter((project) => project.showcase !== "hidden")
+      .map((project) => `/projects/${project.slug}`),
+  ],
 
   /**
    * ตั้ง basename ให้ตรงกับ `base` ใน vite.config.ts

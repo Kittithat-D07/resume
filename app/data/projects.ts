@@ -66,12 +66,15 @@ export const projects: Project[] = manualProjects.map((manual) => {
   };
 });
 
+/** โปรเจกต์ที่ยังไม่พร้อมโชว์ (showcase: "hidden") ต้องไม่โผล่ที่ไหนเลย — การ์ด, เส้นทาง, sitemap, OG */
+export const visibleProjects = projects.filter((p) => p.showcase !== "hidden");
+
 export const featuredProjects = projects.filter((p) => p.featured);
 
 export const gridProjects = projects.filter((p) => !p.featured && p.showcase === "grid");
 
 export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+  return visibleProjects.find((p) => p.slug === slug);
 }
 
 /** รวมจำนวน commit ทั้งหมด (ไม่นับ fork เพราะเป็นโค้ดของคนอื่น) */
