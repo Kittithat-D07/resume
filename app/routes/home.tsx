@@ -52,7 +52,7 @@ export const meta: MetaFunction = () => {
         ],
         alumniOf: {
           "@type": "CollegeOrUniversity",
-          name: "Royal Military Institute of Technology, Phra Nakhon (RMUTP)",
+          name: "Rajamangala University of Technology Phra Nakhon (RMUTP)",
         },
       },
     },

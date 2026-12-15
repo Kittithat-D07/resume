@@ -82,7 +82,7 @@ export const education = [
   {
     school: {
       th: "มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร (RMUTP)",
-      en: "Royal Military Institute of Technology, Phra Nakhon (RMUTP)",
+      en: "Rajamangala University of Technology Phra Nakhon (RMUTP)",
     } satisfies Localized,
     degree: {
       th: "วิศวกรรมคอมพิวเตอร์",
