@@ -1,0 +1,47 @@
+name: Verify production is up to date
+
+# The Vercel project is NOT connected to GitHub, so a push to main does not
+# redeploy. This workflow builds main and compares it against the live site;
+# it fails loudly when production is stale instead of failing silently.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    name: Compare main against the live site
+    runs-on: ubuntu-latest
+    env:
+      LIVE_URL: https://resume-chi-beryl-35.vercel.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Content tests and typecheck
+        run: npm run verify
+
+      - name: Build (skip prebuild hooks so the artifact is deterministic)
+        run: npm --ignore-scripts run build
+
+      - name: Fail if production is serving a different build
+        run: node scripts/check-deploy-freshness.mjs
+
+      - name: Report a stale deploy instead of looking green
+        if: failure()
+        run: |
+          echo "::error::Production ($LIVE_URL) is not serving this commit."
+          echo "Deploy manually with: vercel deploy --prod"
+          exit 1
