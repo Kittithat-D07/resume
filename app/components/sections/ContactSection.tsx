@@ -34,8 +34,8 @@ export function ContactSection() {
           title={locale === "th" ? "สนใจร่วมงานกันไหม" : "Want to work together?"}
           description={
             locale === "th"
-              ? "ยินดีฟังเรื่องโอกาสฝึกงาน งานประจำ หรือโปรเจกต์ที่ต้องการคนช่วยเรื่องร้านค้าออนไลน์ ตอบกลับภายใน 1-2 วัน"
-              : "Happy to hear about internships, full-time roles, or projects that need help with online ordering. I reply within a day or two."
+              ? "ยินดีฟังเรื่องโอกาสงานประจำ งานฟรีแลนซ์ หรือโปรเจกต์ที่ต้องการคนช่วยเรื่องร้านค้าออนไลน์ ตอบกลับภายใน 1-2 วัน"
+              : "Happy to hear about full-time roles, freelance work, or projects that need help with online ordering. I reply within a day or two."
           }
         />
       </Reveal>

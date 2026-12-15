@@ -98,6 +98,31 @@ test("hidden projects stay out of the sitemap and the prerender list", () => {
   assert.match(config, /showcase !== "hidden"/, "prerender list must skip hidden projects");
 });
 
+test("role and experience copy says new grad + independent developer, not trainee/intern", () => {
+  const profile = read("app/data/profile.ts");
+  assert.match(profile, /th: "วิศวกรซอฟต์แวร์จบใหม่"/);
+  assert.match(profile, /en: "Software Engineer \(New Grad\)"/);
+  assert.match(profile, /th: "ผู้พัฒนาอิสระ"/);
+  assert.match(profile, /en: "Independent Developer"/);
+  assert.doesNotMatch(profile, /นักศึกษา|Trainee/);
+
+  const shipped = [
+    "app/data/profile.ts",
+    "app/components/layout/Footer.tsx",
+    "app/components/sections/ContactSection.tsx",
+    "app/components/sections/ExperienceSection.tsx",
+    "scripts/resume.html",
+    "scripts/og-image.html",
+  ];
+  for (const file of shipped) {
+    const text = read(file);
+    assert.doesNotMatch(text, /ฝึกงาน/, `${file} still mentions ฝึกงาน`);
+    assert.doesNotMatch(text, /\bintern(ship)?s?\b/i, `${file} still mentions an internship`);
+    assert.doesNotMatch(text, /\bTrainee\b/i, `${file} still mentions Trainee`);
+    assert.doesNotMatch(text, /เพิ่งเริ่มต้น|Entry Level/i, `${file} still uses the old role wording`);
+  }
+});
+
 test("no dead demo hostnames are left in shipped content", () => {
   const dead = ["restaurant-qr-order-sigma.vercel.app", "fly-seven-sooty.vercel.app"];
   const files = [

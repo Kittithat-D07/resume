@@ -20,8 +20,8 @@ export function Footer() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-soft)]">
               {locale === "th"
-                ? "ยินดีต้อนรับทุกโอกาส ทั้งฝึกงาน งานประจำ และโปรเจกต์ที่ช่วยเรื่องร้านค้าออนไลน์ได้"
-                : "Open to internships, full-time roles, and projects that solve a real shop's problems."}
+                ? "ยินดีต้อนรับทุกโอกาส ทั้งงานประจำ งานฟรีแลนซ์ และโปรเจกต์ที่ช่วยเรื่องร้านค้าออนไลน์ได้"
+                : "Open to full-time roles, freelance work, and projects that solve a real shop's problems."}
             </p>
           </div>
 

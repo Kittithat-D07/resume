@@ -21,8 +21,8 @@ export const profile = {
 
   /** ตำแหน่งงานที่เล็ง / Target role */
   role: {
-    th: "วิศวกรซอฟต์แวร์ (เพิ่งเริ่มต้น)",
-    en: "Software Engineer (Entry Level)",
+    th: "วิศวกรซอฟต์แวร์จบใหม่",
+    en: "Software Engineer (New Grad)",
   } satisfies Localized,
 
   /** ประโยคแนะนำตัวสั้น ๆ ใน hero */
@@ -107,12 +107,12 @@ export const education = [
   },
 ];
 
-/** ประสบการณ์ (ฝึกงาน / อินเทิร์นชิพ / โปรเจกต์มหาวิทยาลัย) */
+/** ประสบการณ์จากโปรเจกต์ส่วนตัว — ไม่ได้ระบุตำแหน่งงาน เพราะไม่ใช่การจ้างงาน */
 export const experience = [
   {
     role: {
-      th: "นักศึกษาฝึกงาน / ผู้พัฒนาอิสระ",
-      en: "Trainee / Independent Developer",
+      th: "ผู้พัฒนาอิสระ",
+      en: "Independent Developer",
     } satisfies Localized,
     org: {
       th: "โปรเจกต์ส่วนตัว",
