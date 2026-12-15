@@ -1,10 +1,10 @@
+# ปิดอัตโนมัติแล้ว: workflow นี้ใช้ไม่ได้จริง (Cloudflare action ถูกถอด / Pages ยังไม่เปิด)
+# เก็บไว้เป็นทางเลือกสำรอง — รันมือด้วย workflow_dispatch เท่านั้น
 name: Deploy to GitHub Pages
 
 # ทางเลือกสำรอง — ถ้า deploy บน Cloudflare Pages หรือ Vercel ไม่ต้องการใช้ workflow นี้
 # เปิดใช้งานด้วยการ rename ไฟล์เป็น deploy-gh-pages.yml แล้ว push ขึ้น main
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-gh-pages
   cancel-in-progress: true
 
 jobs:

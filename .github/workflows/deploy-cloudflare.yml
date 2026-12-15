@@ -1,8 +1,8 @@
+# ปิดอัตโนมัติแล้ว: workflow นี้ใช้ไม่ได้จริง (Cloudflare action ถูกถอด / Pages ยังไม่เปิด)
+# เก็บไว้เป็นทางเลือกสำรอง — รันมือด้วย workflow_dispatch เท่านั้น
 name: Deploy to Cloudflare Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-cloudflare
   cancel-in-progress: true
 
 jobs:
