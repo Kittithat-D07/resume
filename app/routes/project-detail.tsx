@@ -25,10 +25,10 @@ export const meta: MetaFunction<{ params: { slug?: string } }> = ({ params }) =>
     { property: "og:type", content: "article" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
+    { property: "og:image", content: `${SITE_URL}${withBase(`/og/projects/${params.slug}.png`)}` },
     { property: "og:url", content: `${SITE_URL}/projects/${params.slug}` },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: `${SITE_URL}${withBase("/og-image.png")}` },
+    { name: "twitter:image", content: `${SITE_URL}${withBase(`/og/projects/${params.slug}.png`)}` },
   ];
 };
 

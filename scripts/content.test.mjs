@@ -88,3 +88,17 @@ test("ai-agent-team copy avoids unverifiable claims and hard-coded model version
     );
   }
 });
+
+test("every project page has its own 1200x630 OG image on disk", async () => {
+  const { manualProjects } = await import("../app/data/projects.manual.ts");
+  for (const { slug } of manualProjects) {
+    const file = resolve(ROOT, `public/og/projects/${slug}.png`);
+    assert.ok(existsSync(file), `missing OG image for project "${slug}" (public/og/projects/${slug}.png)`);
+    const bytes = readFileSync(file);
+    assert.ok(bytes.length > 10_000, `${slug}.png looks empty (${bytes.length} bytes)`);
+    // PNG magic number + IHDR width/height (big-endian at offset 16/20)
+    assert.equal(bytes.subarray(1, 4).toString("ascii"), "PNG", `${slug}.png is not a PNG`);
+    assert.equal(bytes.readUInt32BE(16), 1200, `${slug}.png width should be 1200`);
+    assert.equal(bytes.readUInt32BE(20), 630, `${slug}.png height should be 630`);
+  }
+});
