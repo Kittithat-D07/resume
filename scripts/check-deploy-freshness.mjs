@@ -1,55 +1,64 @@
-// Fails when the deployed site is not serving the build produced from this commit.
-// Exists because the Vercel project has no GitHub integration: pushing to main
-// changes the repository but leaves production on an older build.
-import { readFileSync } from "node:fs";
+// Fails when production is serving an older build than the site content in this commit.
+//
+// Why this exists: the Vercel project has no GitHub integration, so pushing to main
+// updates the repository but leaves production on an older build. Nothing fails, so
+// the drift stays invisible until someone opens the URL and notices.
+//
+// Why it does not compare bundle hashes: the Vercel build runs the prebuild hook,
+// which rewrites app/data/github.json from the live GitHub API. Two builds of the
+// same commit therefore produce different asset hashes, so a hash diff would be a
+// false alarm. Instead this compares the timestamp of the newest commit that
+// actually touches site content against the deployed page's Last-Modified header.
+import { execSync } from "node:child_process";
 
 const LIVE_URL = process.env.LIVE_URL || "https://resume-chi-beryl-35.vercel.app";
-
-// Built without backslashes on purpose: escaping a dot inside a template literal
-// is easy to get wrong when the file is written by tooling.
-const assetHash = (html, kind) => {
-  const pattern = new RegExp("/assets/" + kind + "-[A-Za-z0-9_-]+[.](?:js|css)");
-  const match = html.match(pattern);
-  return match ? match[0] : null;
-};
+const SLACK_MS = 120_000;
+const CONTENT_PATHS = ["app", "public", "package.json", "package-lock.json", "vite.config.ts", "react-router.config.ts"];
 
 const problems = [];
 
-const local = readFileSync("build/client/index.html", "utf8");
-const localHome = assetHash(local, "home");
-if (!localHome) problems.push("local build has no home asset hash");
+const lastContentCommit = execSync(
+  `git log -1 --format=%cI -- ${CONTENT_PATHS.join(" ")}`,
+  { encoding: "utf8" }
+).trim();
+const contentTime = new Date(lastContentCommit).getTime();
 
 let live = "";
-let lastModified = null;
+let deployedAt = null;
 try {
   const res = await fetch(LIVE_URL, { headers: { "user-agent": "deploy-freshness-check" } });
-  lastModified = res.headers.get("last-modified");
   if (!res.ok) problems.push("live site returned " + res.status);
+  deployedAt = new Date(res.headers.get("last-modified")).getTime();
   live = await res.text();
 } catch (error) {
   problems.push("cannot reach " + LIVE_URL + ": " + error.message);
 }
 
-const liveHome = live ? assetHash(live, "home") : null;
-if (live && !liveHome) problems.push("live HTML has no home asset hash");
-
-if (localHome && liveHome && localHome !== liveHome) {
-  problems.push("stale deploy: live serves " + liveHome + " but this commit builds " + localHome);
+if (live) {
+  if (live.includes("kittithat.dev")) problems.push("live HTML still references the dead kittithat.dev domain");
+  if (!/<link rel="canonical"/.test(live)) problems.push("live HTML has no canonical link");
+  const ogUrl = live.match(/og:url" content="([^"]+)"/);
+  if (!ogUrl || !ogUrl[1].startsWith(LIVE_URL)) problems.push("live og:url is not " + LIVE_URL);
 }
-if (live.includes("kittithat.dev")) problems.push("live HTML still references the dead kittithat.dev domain");
-if (live && !/<link rel="canonical"/.test(live)) problems.push("live HTML has no canonical link");
-const ogUrl = live.match(/og:url" content="([^"]+)"/);
-if (live && (!ogUrl || !ogUrl[1].startsWith(LIVE_URL))) problems.push("live og:url is not " + LIVE_URL);
 
-console.log("local: " + localHome);
-console.log("live : " + liveHome + " (last-modified: " + lastModified + ")");
+if (Number.isFinite(contentTime) && Number.isFinite(deployedAt)) {
+  if (contentTime > deployedAt + SLACK_MS) {
+    problems.push(
+      "stale deploy: newest content commit " + lastContentCommit +
+      " is newer than the deployed build (" + new Date(deployedAt).toISOString() + ")"
+    );
+  }
+}
+
+console.log("newest content commit: " + lastContentCommit);
+console.log("deployed build      : " + (deployedAt ? new Date(deployedAt).toISOString() : "unknown"));
 
 if (problems.length) {
   for (const problem of problems) console.error("- " + problem);
   console.error("");
-  console.error("Production is NOT serving commit " + (process.env.GITHUB_SHA || "(unknown)") + ".");
+  console.error("Production is NOT serving the content of " + (process.env.GITHUB_SHA || "this commit") + ".");
   console.error("Deploy manually with: vercel deploy --prod");
   process.exit(1);
 }
 console.log("");
-console.log("Production matches this commit.");
+console.log("Production is serving the current site content.");
