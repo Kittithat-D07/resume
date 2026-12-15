@@ -18,7 +18,8 @@
     "verify": "npm run test && npm run typecheck",
     "prebuild": "node scripts/sync-github.mjs && node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
-    "og:projects": "node scripts/generate-og-projects.mjs"
+    "og:projects": "node scripts/generate-og-projects.mjs",
+    "check:external": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

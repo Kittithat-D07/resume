@@ -89,6 +89,32 @@ test("ai-agent-team copy avoids unverifiable claims and hard-coded model version
   }
 });
 
+test("no dead demo hostnames are left in shipped content", () => {
+  const dead = ["restaurant-qr-order-sigma.vercel.app", "fly-seven-sooty.vercel.app"];
+  const files = [
+    "app/data/projects.manual.ts",
+    "app/data/github.json",
+    "app/components/sections/ProjectsSection.tsx",
+    "app/routes/project-detail.tsx",
+  ];
+  for (const file of files) {
+    const text = read(file);
+    for (const host of dead) {
+      assert.ok(!text.includes(host), `${file} still references dead link ${host}`);
+    }
+  }
+});
+
+test("every homepage in the synced GitHub snapshot is a well-formed https URL", () => {
+  const snapshot = JSON.parse(read("app/data/github.json"));
+  for (const repos of Object.values(snapshot.users ?? {})) {
+    for (const repo of repos) {
+      if (!repo.homepage) continue;
+      assert.match(repo.homepage, /^https:\/\/[\w.-]+\.[a-z]{2,}(\/\S*)?$/, `${repo.fullName} has a malformed homepage: ${repo.homepage}`);
+    }
+  }
+});
+
 test("every project page has its own 1200x630 OG image on disk", async () => {
   const { manualProjects } = await import("../app/data/projects.manual.ts");
   for (const { slug } of manualProjects) {

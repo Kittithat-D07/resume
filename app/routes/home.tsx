@@ -75,7 +75,9 @@ export default function Home() {
       <nav className="sr-only" aria-label="Project case studies">
         <h2>Case studies</h2>
         <ul>
-          {projects.map((project) => (
+          {projects
+            .filter((project) => project.showcase !== "hidden")
+            .map((project) => (
             <li key={project.slug}>
               <a href={`/projects/${project.slug}`}>{project.title.en}</a>
             </li>

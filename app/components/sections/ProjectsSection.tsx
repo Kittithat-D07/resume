@@ -126,7 +126,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
             className="relative z-10 inline-flex items-center gap-1.5 font-medium text-[var(--color-accent-strong)] transition-colors hover:underline"
           >
             <Icon name="external" className="size-3.5" />
-            {locale === "th" ? "เปิดใช้งานจริง" : "Live demo"}
+            {locale === "th" ? "ดูตัวอย่างระบบ" : "View demo"}
           </a>
         ) : null}
         <a

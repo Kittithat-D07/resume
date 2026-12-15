@@ -55,8 +55,8 @@ export const manualProjects: ManualProject[] = [
       en: "Built a Next.js (App Router) + TypeScript app opened from a QR code on the table. Customers browse the live menu by category, adjust quantities, and place orders instantly. The admin side splits permissions between owners (admin) and staff (staff) who only see their own orders. Menu and order data live in PostgreSQL through Supabase with row-level security, and checkout goes through QR PromptPay.",
     },
     result: {
-      th: "ระบบ deploy อยู่จริงที่ restaurant-qr-order-sigma.vercel.app และใช้งานได้ครบทั้ง 3 บทบาท (ลูกค้า / พนักงาน / ผู้ดูแล) มีระบบสต็อกและ audit log บนฐานข้อมูลจริง พร้อม seed ข้อมูลตัวอย่างสำหรับทดสอบทุก branch และทุก role",
-      en: "Deployed and live at restaurant-qr-order-sigma.vercel.app, covering all three roles (customer / staff / admin). Inventory and an audit log run against a real database, with seed data so every branch and role is testable out of the box.",
+      th: "ระบบ deploy อยู่จริงที่ order-sand-delta.vercel.app/demo และใช้งานได้ครบทั้ง 3 บทบาท (ลูกค้า / พนักงาน / ผู้ดูแล) มีระบบสต็อกและ audit log บนฐานข้อมูลจริง พร้อม seed ข้อมูลตัวอย่างสำหรับทดสอบทุก branch และทุก role",
+      en: "Deployed and live at order-sand-delta.vercel.app/demo, covering all three roles (customer / staff / admin). Inventory and an audit log run against a real database, with seed data so every branch and role is testable out of the box.",
     },
     nextSteps: [
       {
@@ -229,7 +229,9 @@ export const manualProjects: ManualProject[] = [
     repo: "Kittithat-D07/Fly",
     slug: "fly",
     featured: false,
-    showcase: "grid",
+    // ซ่อนไว้ก่อน: repo Kittithat-D07/Fly เป็น handler รับข้อมูลจาก ESP32 แล้วส่งเข้า Telegram
+    // ไม่มีไฟล์ HTML/CSS เลย และไม่มี deployment ที่รันอยู่ — ข้อความการ์ดนี้จึงไม่ตรงกับ repo จริง
+    showcase: "hidden",
     title: {
       th: "Fly — Travel Landing Page",
       en: "Fly — Travel Landing Page",

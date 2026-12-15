@@ -99,7 +99,7 @@ export default function ProjectDetail() {
               className="inline-flex items-center gap-2 rounded-full bg-[var(--color-ink)] px-4 py-2.5 text-sm font-medium text-[var(--color-canvas)] transition-transform duration-200 hover:-translate-y-0.5"
             >
               <Icon name="external" className="size-4" />
-              {locale === "th" ? "เปิดใช้งานจริง" : "Live demo"}
+              {locale === "th" ? "ดูตัวอย่างระบบ" : "View demo"}
             </a>
           ) : null}
           {project.repo?.url ? (

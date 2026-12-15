@@ -38,3 +38,6 @@ jobs:
 
       - name: Fail if production is serving a different build
         run: node scripts/check-deploy-freshness.mjs
+
+      - name: Fail if any external demo link is dead
+        run: node scripts/check-external-links.mjs

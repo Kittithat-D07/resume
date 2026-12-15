@@ -1,31 +1,19 @@
 {
-  "syncedAt": "2026-12-15T17:30:28.155Z",
+  "syncedAt": "2026-12-15T18:19:37.252Z",
   "users": {
     "Kittithat-D07": [
       {
-        "name": "resume",
-        "fullName": "Kittithat-D07/resume",
+        "name": "Fly",
+        "fullName": "Kittithat-D07/Fly",
         "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/resume",
+        "url": "https://github.com/Kittithat-D07/Fly",
         "description": null,
         "homepage": null,
-        "language": "TypeScript",
+        "language": "JavaScript",
         "languages": [
           {
-            "name": "TypeScript",
-            "percent": 74.2
-          },
-          {
             "name": "JavaScript",
-            "percent": 14.2
-          },
-          {
-            "name": "HTML",
-            "percent": 8.6
-          },
-          {
-            "name": "CSS",
-            "percent": 3
+            "percent": 100
           }
         ],
         "stars": 0,
@@ -33,11 +21,11 @@
         "isFork": false,
         "isTemplate": false,
         "topics": [],
-        "sizeKb": 4336,
-        "commits": 13,
-        "createdAt": "2026-11-26T16:42:55Z",
-        "updatedAt": "2026-11-26T16:43:44Z",
-        "pushedAt": "2026-12-15T17:04:31Z",
+        "sizeKb": 9,
+        "commits": 10,
+        "createdAt": "2025-11-28T19:46:00Z",
+        "updatedAt": "2026-12-15T18:18:33Z",
+        "pushedAt": "2025-11-29T09:38:43Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
@@ -48,7 +36,7 @@
         "owner": "Kittithat-D07",
         "url": "https://github.com/Kittithat-D07/Order",
         "description": null,
-        "homepage": "https://restaurant-qr-order-sigma.vercel.app",
+        "homepage": "https://order-sand-delta.vercel.app/demo",
         "language": "JavaScript",
         "languages": [
           {
@@ -84,8 +72,48 @@
         "sizeKb": 10262,
         "commits": 78,
         "createdAt": "2026-10-11T17:59:50Z",
-        "updatedAt": "2026-10-17T14:16:07Z",
+        "updatedAt": "2026-12-15T18:18:32Z",
         "pushedAt": "2026-10-30T11:04:10Z",
+        "hasPages": false,
+        "license": null,
+        "openIssues": 0
+      },
+      {
+        "name": "resume",
+        "fullName": "Kittithat-D07/resume",
+        "owner": "Kittithat-D07",
+        "url": "https://github.com/Kittithat-D07/resume",
+        "description": null,
+        "homepage": null,
+        "language": "TypeScript",
+        "languages": [
+          {
+            "name": "TypeScript",
+            "percent": 74.2
+          },
+          {
+            "name": "JavaScript",
+            "percent": 14.2
+          },
+          {
+            "name": "HTML",
+            "percent": 8.6
+          },
+          {
+            "name": "CSS",
+            "percent": 3
+          }
+        ],
+        "stars": 0,
+        "forks": 0,
+        "isFork": false,
+        "isTemplate": false,
+        "topics": [],
+        "sizeKb": 4336,
+        "commits": 14,
+        "createdAt": "2026-11-26T16:42:55Z",
+        "updatedAt": "2026-11-26T16:43:44Z",
+        "pushedAt": "2026-12-15T17:31:16Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
@@ -250,34 +278,6 @@
         "createdAt": "2026-03-10T04:58:57Z",
         "updatedAt": "2026-03-12T06:24:13Z",
         "pushedAt": "2026-03-14T02:24:04Z",
-        "hasPages": false,
-        "license": null,
-        "openIssues": 0
-      },
-      {
-        "name": "Fly",
-        "fullName": "Kittithat-D07/Fly",
-        "owner": "Kittithat-D07",
-        "url": "https://github.com/Kittithat-D07/Fly",
-        "description": null,
-        "homepage": "https://fly-seven-sooty.vercel.app",
-        "language": "JavaScript",
-        "languages": [
-          {
-            "name": "JavaScript",
-            "percent": 100
-          }
-        ],
-        "stars": 0,
-        "forks": 0,
-        "isFork": false,
-        "isTemplate": false,
-        "topics": [],
-        "sizeKb": 9,
-        "commits": 10,
-        "createdAt": "2025-11-28T19:46:00Z",
-        "updatedAt": "2025-11-29T09:39:10Z",
-        "pushedAt": "2025-11-29T09:38:43Z",
         "hasPages": false,
         "license": null,
         "openIssues": 0
